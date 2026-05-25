@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpark Academy - Ekskul Coding & Public Speaking</title>
+    <!-- Tailwind CSS untuk Desain Modern -->
+    <script src="https://jsdelivr.net"></script>
+    
+    <!-- Trik PWA 1 File: Manifest via Data URL -->
+    <link rel="manifest" href='data:application/json,{"name":"EduSpark Academy","short_name":"EduSpark","start_url":".","display":"standalone","background_color":"#ffffff","theme_color":"#2563eb","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232563eb%22/><text y=%2265%22 x=%2220%22 font-size=%2260%22 fill=%22white%22>⚡</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}'>
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider">⚡ EduSpark</a>
+            <div class="space-x-4">
+                <a href="#ekskul" class="hover:underline">Ekskul</a>
+                <a href="#live" class="bg-red-500 px-4 py-2 rounded-full font-semibold hover:bg-red-600 transition text-sm">🔴 Live Kelas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-20 px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Kembangkan Skill Masa Depanmu</h1>
+        <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-8">Bentuk kreativitas digital dan bangun kepercayaan diri berbicara di EduSpark Academy.</p>
+        <a href="#ekskul" class="bg-white text-blue-600 font-bold px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition">Jelajahi Ekskul</a>
+    </header>
+
+    <!-- Pilihan Ekskul -->
+    <section id="ekskul" class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-center mb-12">Program Ekstrakurikuler</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Ekskul Coding -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+                <div class="p-8">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-2xl font-bold mb-2">Coding & Technology</h3>
+                    <p class="text-gray-600 mb-4">Belajar logika pemrograman, pembuatan website, aplikasi mobile, hingga game seru dengan mentor berpengalaman.</p>
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-semibold">Setiap Selasa & Kamis</span>
+                </div>
+            </div>
+
+            <!-- Ekskul Public Speaking -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+                <div class="p-8">
+                    <div class="text-4xl mb-4">🎙️</div>
+                    <h3 class="text-2xl font-bold mb-2">Mastery Public Speaking</h3>
+                    <p class="text-gray-600 mb-4">Kuasai seni berbicara di depan umum, teknik presentasi memukau, debat, dan cara mengatasi rasa gugup.</p>
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full font-semibold">Setiap Rabu & Jumat</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Live Jitsi Class Section -->
+    <section id="live" class="bg-gray-900 text-white py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4 text-red-400">🔴 Ruang Kelas Virtual</h2>
+            <p class="text-gray-400 mb-8">Pilih ekskul kamu di bawah ini untuk langsung masuk ke ruang tatap muka virtual Jitsi Meet.</p>
+            
+            <!-- Tombol Berisi Link Jitsi Langsung -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://jit.si" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold transition inline-block text-lg shadow-lg">
+                    💻 Masuk Live Kelas Coding
+                </a>
+                <a href="https://jit.si" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-bold transition inline-block text-lg shadow-lg">
+                    🎙️ Masuk Live Kelas Speaking
+                </a>
+            </div>
+            <p class="text-xs text-gray-500 mt-6">*Catatan: Jika menggunakan HP, pastikan sudah menginstal aplikasi Jitsi Meet atau aktifkan mode desktop di browser kamu.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-center py-6 text-gray-500 text-sm border-t border-gray-200">
+        <p>&copy; 2026 EduSpark Academy. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- Trik PWA 1 File: Inject Service Worker Menggunakan Blob URL -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'eduspark-cache-v1';
+                    self.addEventListener('install', e => { self.skipWaiting(); });
+                    self.addEventListener('fetch', e => {
+                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl)
+                    .then(reg => console.log('PWA Aktif!'))
+                    .catch(err => console.log('PWA Gagal:', err));
+            });
+        }
+    </script>
+</body>
+</html>
